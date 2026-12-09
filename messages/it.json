@@ -198,8 +198,8 @@
       },
 
       "t1977": {
-        "title": "Fondazione del centro Ricerca & Sviluppo B-Art",
-        "description": "Viene costituita B-Art, un centro di ricerca e sviluppo. Da questo laboratorio nascono numerosi brevetti industriali internazionali, inclusi i primi studi sul motore a sei fasi con funzione isocora."
+        "title": "Fondazione del centro Ricerca & Sviluppo denominata B-Art",
+        "description": "Viene costituita B-Art, un centro di ricerca e sviluppo. Da questo laboratorio sono nati numerosi brevetti industriali internazionali, inclusi i primi studi sul motore a sei fasi con funzione isocora."
       },
 
       "t1978": {
@@ -476,9 +476,9 @@
         "description": "L'aspirazione prolungata a pistone fermo al P.M.I. sfrutta la velocità inerziale della miscela, raggiungendo coefficienti di riempimento superiori a medi e alti regimi."
       },
       "f2": {
-        "label": "Compattezza",
-        "title": "Powertrain ridotto in volume e peso",
-        "description": "Integrato con il cambio automatico stepless, ulteriore innovazione, in versione manuale. Il sistema adotta un innovativo motore a due tempi con manovellismo a 6 fasi, funzionante con recupero dell’olio."
+        "label": "Prossimo Traguardo",
+        "title": "Ridotto in emissioni, volume, usabilità e peso",
+        "description": "Il motore 6PE, integrato con l’innovativo cambio automatico stepless e abbinato a un innovativo motore a due tempi con manovellismo a 6 fasi, introduce un’ulteriore innovazione: la lubrificazione separata del pistone, che evita l’emissione in atmosfera di oli incombusti. Il risultato è un powertrain con volume e peso complessivi ridotti."
       },
       "cta": {
         "title": "Ti interessa collaborare con noi?",
@@ -488,7 +488,7 @@
     },
     "howItWorks": {
       "label": "Il ciclo a 6 fasi",
-      "title": "Come funziona il Motore a 6 Fasi:\nil nuovo manovellismo a eccentrico",
+      "title": "Come funziona il Motore a 6 Fasi:\nil nuovo manovellismo con eccentrico",
       "intro": "Il sistema si basa su un eccentrico a profilo predeterminato solidale all'albero motore. Una rotella, calettata sullo spinotto del pistone, scorre sul profilo dell'eccentrico: il pistone segue quindi la legge cinematica impressa nel profilo, non quella sinusoidale del classico manovellismo biella-manovella. Il progettista può così definire soste al P.M.S. per la combustione isocora e soste al P.M.I. per massimizzare il riempimento.",
       "shell1": {
         "label": "Primo Principio — Combustione Isocora",
@@ -507,8 +507,8 @@
       "intro": "Il confronto tra il Motore a 6 Fasi Motor Union Italia e i propulsori a 4 tempi convenzionali evidenzia vantaggi strutturali su efficienza, emissioni, compattezza e costi. Una tecnologia pensata per l'era della transizione energetica.",
       "a0": {
         "label": "Efficienza termodinamica",
-        "title": "Combustione isocora: nessuna perdita di anticipo",
-        "desc": "L'eliminazione dell'anticipo di accensione elimina le perdite di energia durante la compressione. Tutta la pressione generata dalla combustione è disponibile nella fase di espansione, aumentando la potenza specifica a parità di cilindrata."
+        "title": "Combustione isocora: efficienza +15/20%",
+        "desc": "Efficienza termodinamica superiore del 15-20% rispetto a un motore a combustione allo stato dell’arte. L’eliminazione dell’anticipo di accensione azzera le perdite di energia durante la compressione: tutta la pressione generata dalla combustione è disponibile nella fase di espansione, aumentando la potenza specifica a parità di cilindrata."
       },
       "a1": {
         "label": "Riempimento naturale",
@@ -528,7 +528,7 @@
       "a4": {
         "label": "Emissioni e acustica",
         "title": "Verso l'inquinamento quasi zero",
-        "desc": "Integrato con il ciclo Stirling, il propulsore punta a emissioni conformi agli standard California (tra i più severi al mondo), con inquinamento acustico inferiore ai 70 dB e utilizzo di carburanti a bassissimo numero d'ottani, privi di additivi antidetonanti."
+        "desc": "Il 6PE punta a emissioni vicine allo zero e a un inquinamento acustico inferiore ai 70 dB. Potrebbero essere utilizzati carburanti a bassissimo numero di ottani, privi di additivi antidetonanti."
       },
       "a5": {
         "label": "Powertrain compatto",

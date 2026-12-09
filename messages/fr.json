@@ -193,7 +193,7 @@
         "description": "Motauto est fondée, une structure dédiée à l'importation exclusive en Italie de Volvo, Saab et Hanomag-Henschel. L'entreprise consolide ses compétences logistiques, commerciales et industrielles dans la gestion des véhicules, des composants et des technologies mécaniques."
       },
       "t1977": {
-        "title": "Fondation du centre de R&D B-Art",
+        "title": "Fondation du centre de R&D nommé B-Art",
         "description": "B-Art est créée, un centre de recherche et développement. De nombreux brevets industriels internationaux naissent de ce laboratoire, dont les premières études sur le moteur à six phases avec fonction isochore."
       },
       "t1978": {
@@ -466,9 +466,9 @@
         "description": "L'aspiration prolongée avec piston immobile au PMB exploite la vitesse inertielle du mélange entrant, atteignant des coefficients de remplissage supérieurs à l'unité à régimes moyens et élevés."
       },
       "f2": {
-        "label": "Compacité",
-        "title": "Groupe motopropulseur réduit en volume et en poids",
-        "description": "Intégré à la transmission automatique stepless, autre innovation, en version manuelle. Le système adopte un moteur à deux temps innovant avec vilebrequin à 6 phases, fonctionnant avec récupération de l'huile."
+        "label": "Prochain objectif",
+        "title": "Émissions, volume et poids réduits, meilleure utilisabilité",
+        "description": "Le moteur 6PE, intégré à l’innovante transmission automatique stepless et associé à un moteur à deux temps innovant à vilebrequin à 6 phases, apporte une innovation supplémentaire : la lubrification séparée du piston, qui évite le rejet d’huiles imbrûlées dans l’atmosphère. Ce groupe motopropulseur présente ainsi un volume et un poids globaux réduits."
       },
       "cta": {
         "title": "Intéressé par une collaboration ?",
@@ -478,7 +478,7 @@
     },
     "howItWorks": {
       "label": "Le cycle à 6 phases",
-      "title": "Comment fonctionne le Moteur à 6 Phases :\nle nouveau système de vilebrequin à excentrique",
+      "title": "Comment fonctionne le Moteur à 6 Phases :\nle nouveau système de vilebrequin avec excentrique",
       "intro": "Le système est basé sur un excentrique à profil prédéterminé solidaire du vilebrequin. Un galet, calé sur l'axe de piston, glisse sur le profil de l'excentrique : le piston suit donc la loi cinématique imprimée dans le profil, et non pas la loi sinusoïdale du classique mécanisme bielle-manivelle. Le concepteur peut ainsi définir des temps de pause au PMH pour la combustion isochore et des temps de pause au PMB pour maximiser le remplissage.",
       "shell1": {
         "label": "Premier Principe — Combustion Isochore",
@@ -497,8 +497,8 @@
       "intro": "La comparaison entre le Moteur à 6 Phases Motor Union Italia et les moteurs à 4 temps conventionnels met en évidence des avantages structurels en termes d'efficacité, d'émissions, de compacité et de coûts. Une technologie pensée pour l'ère de la transition énergétique.",
       "a0": {
         "label": "Efficacité thermodynamique",
-        "title": "Combustion isochore : aucune perte d'avance",
-        "desc": "L'élimination de l'avance à l'allumage supprime les pertes d'énergie pendant la compression. Toute la pression générée par la combustion est disponible dans la phase d'expansion, augmentant la puissance spécifique à cylindrée égale."
+        "title": "Combustion isochore : 15 à 20 % d’efficacité en plus",
+        "desc": "Efficacité thermodynamique supérieure de 15 à 20 % à celle d’un moteur à combustion à l’état de l’art. La suppression de l’avance à l’allumage élimine les pertes d’énergie pendant la compression : toute la pression générée par la combustion est disponible dans la phase d’expansion, augmentant la puissance spécifique à cylindrée égale."
       },
       "a1": {
         "label": "Remplissage naturel",
@@ -518,7 +518,7 @@
       "a4": {
         "label": "Émissions et acoustique",
         "title": "Vers la pollution quasi nulle",
-        "desc": "Intégré avec le cycle Stirling, le moteur vise des émissions conformes aux normes californiennes (parmi les plus strictes au monde), avec une pollution acoustique inférieure à 70 dB et l'utilisation de carburants à très faible indice d'octane, sans additifs antidétonants."
+        "desc": "Le 6PE vise des émissions proches de zéro, avec une pollution acoustique inférieure à 70 dB. Des carburants à très faible indice d’octane, sans additifs antidétonants, pourraient être utilisés."
       },
       "a5": {
         "label": "Groupe motopropulseur compact",

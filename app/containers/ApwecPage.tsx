@@ -8,6 +8,7 @@ import {
   useTransform,
   useMotionValueEvent,
   useInView,
+  useScroll,
 } from "framer-motion";
 import Lenis from "lenis";
 import { useTranslations } from "next-intl";
@@ -649,7 +650,16 @@ export default function ApwecPage() {
    */
   const CONTENT_TOP = vh * (SCENES + (isMobile ? 7.6 : isXL ? 1.5 : 3));
   const SCROLL_VH = vh * (SCENES + (isXL ? 0 : (isMobile ? 7.6 : 3)));
-  const totalHeight = SCROLL_VH + contentH
+  const totalHeight = SCROLL_VH + contentH;
+
+  /* Tema colore legato alla posizione di scroll reale (come il motore a 6 fasi):
+     indipendente dall'altezza del contenuto, evita testo bianco su sfondo bianco. */
+  const { scrollY } = useScroll();
+  const themeT = useTransform(
+    scrollY,
+    [CONTENT_TOP - vh * 0.9, CONTENT_TOP - vh * 0.3],
+    [0, 1]
+  );
 
   /* ── Hero card motion values ──────────────────────────────────────────── */
   const headerTheme = useTransform(smooth, [3.8, 4.8, 7], [0, 0, 1]);
@@ -681,44 +691,18 @@ export default function ApwecPage() {
    *     already full-blue when it first appears on screen.
    *   • The inset/radius exit animation starts at p = 4.8, ending at p = 5.0.
    */
-  const gradientPage = useTransform(
-    smooth,
-    [0, isMobile? 3.6 : 4.0, 4.4,],
-    [
-      "#F4F7FA",
-      "#F4F7FA",
-      "linear-gradient(160deg, #1c398e 0%, #0070f3 55%, #050b26 100%)",
-    ]
-  );
-
-  const gradientPageH = useTransform(
-    smooth,
-    [0, 2.4, isMobile ? 4.2 : 4.2, 4.4, 4.5],
-    [
-      "#F4F7FA",
-      "#F4F7FA",
-      "linear-gradient(-160deg, #1c398e 20%, #0070f3 55%, #050b26 100%)",
-      "linear-gradient(-160deg, #1c398e 20%, #0070f3 55%, #050b26 100%)",
-      "#F4F7FA",
-    ]
-  );
-
   const colorP = useTransform(
-    smooth,
-    [0,isMobile? 3.6 : 3.9, isMobile? 3.7 : 4.0],
-    ["#1c398e", "#1c398e", "rgba(160,196,255,0.7)"]
+    themeT,
+    [0, 1],
+    ["#1c398e", "rgba(160,196,255,0.7)"]
   );
 
-  const colorTitle = useTransform(
-    smooth,
-    [0,isMobile? 3.6 : 3.9,isMobile? 3.7 : 4.0],
-    ["#1c398e", "#1c398e", "#f4f7fa"]
-  );
+  const colorTitle = useTransform(themeT, [0, 1], ["#1c398e", "#f4f7fa"]);
 
   const colorSub = useTransform(
-    smooth,
-    [0,isMobile? 3.6 : 3.9, isMobile? 3.7 : 4.0],
-    ["#1c398e", "#1c398e", "rgba(200,218,250,0.72)"]
+    themeT,
+    [0, 1],
+    ["#1c398e", "rgba(200,218,250,0.72)"]
   );
 
   const contentRadius = useTransform(smooth, [5.6, 5.9], [0, 24]);
@@ -1021,7 +1005,7 @@ export default function ApwecPage() {
           style={{
             position: "absolute",
             top: CONTENT_TOP,
-            background: gradientPageH,
+            background: "#F4F7FA",
             left: 0,
             right: 0,
             zIndex: 11,
@@ -1039,10 +1023,23 @@ export default function ApwecPage() {
               y: contentY,
               borderRadius: contentBR,
               overflow: "hidden",
-              background: gradientPage,
+              background: "#F4F7FA",
+              position: "relative",
               marginBottom: "20px",
             }}
           >
+            <m.div
+              aria-hidden
+              style={{
+                position: "absolute",
+                inset: 0,
+                opacity: themeT,
+                pointerEvents: "none",
+                background:
+                  "linear-gradient(160deg, #1c398e 0%, #0070f3 55%, #050b26 100%)",
+              }}
+            />
+            <div style={{ position: "relative" }}>
             {/* About section */}
             <section
               style={{
@@ -1274,6 +1271,7 @@ export default function ApwecPage() {
                 </GlassCard>
               </m.div>
             </section>
+            </div>
           </m.div>
 
           {/* Whitespace gap before footer */}

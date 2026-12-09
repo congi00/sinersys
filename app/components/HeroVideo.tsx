@@ -1,17 +1,26 @@
 "use client";
 
-import { useRef, useEffect, useState } from "react";
-import { MotionValue } from "framer-motion";
+import { useRef, useEffect, useState, useCallback } from "react";
+import { MotionValue, useMotionValueEvent } from "framer-motion";
+
+// Finestra di scroll (progress della homepage) in cui la slide del video
+// APWEC è effettivamente visibile: coincide con modelPhaseAOpacity in
+// HomeClient (opacità 1 tra 0.7 e 1.8). Il video parte solo qui dentro.
+const PLAY_FROM = 0.65;
+const PLAY_TO = 1.85;
+// La sorgente inizia a caricarsi poco prima, così al momento giusto è pronta
+// senza scaricare nulla se l'utente non scrolla mai.
+const PRELOAD_FROM = 0.2;
 
 interface Props {
   progressMotion: MotionValue<number>;
   isMobile: boolean;
 }
 
-export default function HeroVideo({ isMobile }: Props) {
+export default function HeroVideo({ progressMotion, isMobile }: Props) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [failed, setFailed] = useState(false);
-  const hasStartedRef = useRef(false);
+  const activeRef = useRef(false);
   const [videoSrc, setVideoSrc] = useState<string | null>(null);
 
   // Sorgente corretta per il device corrente. Calcolata qui (non in più
@@ -21,36 +30,56 @@ export default function HeroVideo({ isMobile }: Props) {
   // ~1-3MB viste nel report delle performance.
   const targetSrc = isMobile ? "/apwecintro1.mp4" : "/apwecintro.mp4";
 
+  // Attributi richiesti da Safari per l'autoplay programmatico
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
-
-    // Attributi richiesti da Safari per l'autoplay
     video.muted = true;
     video.setAttribute("playsinline", "");
     video.setAttribute("webkit-playsinline", "");
     video.setAttribute("x-webkit-airplay", "deny");
+  }, []);
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          // Imposta la src solo alla prima volta che il video diventa
-          // visibile: niente .load() ripetuti, il browser gestisce da sé
-          // la cache quando la src cambia realmente (es. mobile → desktop).
-          setVideoSrc((prev) => (prev === targetSrc ? prev : targetSrc));
-          video.play().catch(() => {});
-        } else {
+  // Play/pausa guidati dallo scroll: il contenitore è `fixed`, quindi un
+  // IntersectionObserver lo vedrebbe sempre "visibile" anche quando la slide
+  // è nascosta (opacità 0). Usiamo direttamente il progress della pagina.
+  const syncWithProgress = useCallback(
+    (p: number) => {
+      if (p >= PRELOAD_FROM) {
+        setVideoSrc((prev) => (prev === targetSrc ? prev : targetSrc));
+      }
+
+      const video = videoRef.current;
+      const shouldPlay = p >= PLAY_FROM && p <= PLAY_TO;
+
+      if (shouldPlay && !activeRef.current) {
+        activeRef.current = true;
+        video?.play().catch(() => {});
+      } else if (!shouldPlay && activeRef.current) {
+        activeRef.current = false;
+        if (video) {
           video.pause();
+          // Quando la slide esce, il video riparte dall'inizio al ritorno.
+          try {
+            video.currentTime = 0;
+          } catch {}
         }
-      },
-      { threshold: 0.25 }
-    );
-  
-    observer.observe(video);
-  
-    return () => observer.disconnect();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [targetSrc]);
+      }
+    },
+    [targetSrc]
+  );
+
+  useMotionValueEvent(progressMotion, "change", syncWithProgress);
+
+  // Sync iniziale (es. ritorno sulla pagina con scroll già avanzato)
+  useEffect(() => {
+    syncWithProgress(progressMotion.get());
+  }, [syncWithProgress, progressMotion]);
+
+  // Se la src viene impostata mentre la slide è già attiva, avvia appena pronto
+  const playIfActive = () => {
+    if (activeRef.current) videoRef.current?.play().catch(() => {});
+  };
 
   // Se il device cambia (resize mobile↔desktop) mentre il video è già
   // visibile, aggiorna solo la src: il browser re-innesca il download da
@@ -106,8 +135,8 @@ export default function HeroVideo({ isMobile }: Props) {
         src={videoSrc ?? undefined}
         // Preload metadata prima, poi il browser decide se caricare tutto
         preload="metadata"
-        autoPlay
         muted
+        onCanPlay={playIfActive}
         poster="/poster.webp" //#TOFIX
         // playsInline è l'attributo React ufficiale
         playsInline

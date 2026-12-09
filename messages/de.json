@@ -194,7 +194,7 @@
         "description": "Motauto wird gegründet, eine Struktur, die dem exklusiven Import von Volvo, Saab und Hanomag-Henschel in Italien gewidmet ist. Das Unternehmen festigt seine logistischen, kommerziellen und industriellen Kompetenzen im Umgang mit Fahrzeugen, Bauteilen und mechanischen Technologien."
       },
       "t1977": {
-        "title": "Gründung des F&E-Zentrums B-Art",
+        "title": "Gründung des F&E-Zentrums genoemd B-Art",
         "description": "B-Art wird gegründet, ein Forschungs- und Entwicklungszentrum. Aus diesem Labor entstehen zahlreiche internationale Industriepatente, darunter die ersten Studien über den Sechsphasenmotor mit isochorer Funktion."
       },
       "t1978": {
@@ -467,9 +467,9 @@
         "description": "Der verlängerte Einlass mit stillstehendem Kolben am UT nutzt die Trägheitsgeschwindigkeit des einströmenden Gemischs und erreicht Liefergradkoeffizienten größer als eins bei mittleren und hohen Drehzahlen."
       },
       "f2": {
-        "label": "Kompaktheit",
-        "title": "Reduziertes Volumen und Gewicht des Antriebsstrangs",
-        "description": "Integriert mit dem stufenlosen Automatikgetriebe, einer weiteren Innovation, in manueller Version. Das System verwendet einen innovativen Zweitaktmotor mit 6-Phasen-Kurbeltrieb, der mit Ölrückgewinnung arbeitet."
+        "label": "Nächstes Ziel",
+        "title": "Reduzierte Emissionen, geringeres Volumen und Gewicht, bessere Nutzbarkeit",
+        "description": "Der 6PE-Motor, integriert mit dem innovativen stufenlosen Automatikgetriebe und kombiniert mit einem innovativen Zweitaktmotor mit 6-Phasen-Kurbeltrieb, bringt eine weitere Innovation: die getrennte Kolbenschmierung, die den Ausstoß unverbrannter Öle in die Atmosphäre verhindert. Dieser Antriebsstrang weist dadurch insgesamt ein reduziertes Volumen und Gewicht auf."
       },
       "cta": {
         "title": "Interessiert an einer Zusammenarbeit?",
@@ -479,7 +479,7 @@
     },
     "howItWorks": {
       "label": "Der 6-Phasen-Zyklus",
-      "title": "Wie der 6-Phasen-Motor funktioniert:\ndas neue Exzenter-Kurbelwellensystem",
+      "title": "Wie der 6-Phasen-Motor funktioniert:\ndas neue Kurbeltriebsystem mit Exzenter",
       "intro": "Das System basiert auf einem Exzenter mit vorbestimmtem Profil, der integral mit der Kurbelwelle ist. Eine auf dem Kolbenbolzen geklemmte Rolle gleitet auf dem Exzenterprofil: Der Kolben folgt daher dem im Profil eingeprägten kinematischen Gesetz, nicht dem sinusförmigen des klassischen Pleuelstangen-Kurbelwellen-Mechanismus. Der Designer kann so Pausen am OT für die isochore Verbrennung und Pausen am UT zur Maximierung der Befüllung definieren.",
       "shell1": {
         "label": "Erstes Prinzip — Isochore Verbrennung",
@@ -498,8 +498,8 @@
       "intro": "Der Vergleich zwischen dem Motor Union Italia 6-Phasen-Motor und konventionellen 4-Takt-Motoren zeigt strukturelle Vorteile bei Effizienz, Emissionen, Kompaktheit und Kosten. Eine Technologie, die für das Zeitalter der Energiewende konzipiert wurde.",
       "a0": {
         "label": "Thermodynamische Effizienz",
-        "title": "Isochore Verbrennung: keine Vorverstellungsverluste",
-        "desc": "Die Eliminierung der Zündzeitpunktvorverstellung beseitigt Energieverluste während der Kompression. Der gesamte durch die Verbrennung erzeugte Druck ist in der Expansionsphase verfügbar, was die spezifische Leistung bei gleichem Hubraum erhöht."
+        "title": "Isochore Verbrennung: 15–20 % mehr Effizienz",
+        "desc": "Thermodynamische Effizienz, die 15–20 % über der eines Verbrennungsmotors nach dem Stand der Technik liegt. Der Wegfall der Zündzeitpunktvorverstellung beseitigt Energieverluste während der Kompression: Der gesamte durch die Verbrennung erzeugte Druck steht in der Expansionsphase zur Verfügung und erhöht die spezifische Leistung bei gleichem Hubraum."
       },
       "a1": {
         "label": "Natürliche Befüllung",
@@ -519,7 +519,7 @@
       "a4": {
         "label": "Emissionen und Akustik",
         "title": "Hin zur nahezu null Verschmutzung",
-        "desc": "Integriert mit dem Stirling-Zyklus zielt der Motor auf Emissionen ab, die den Kalifornien-Standards entsprechen (zu den strengsten der Welt), mit Lärmbelastung unter 70 dB und Verwendung von Kraftstoffen mit sehr niedrigen Oktanzahlen, frei von Anti-Klopf-Additiven."
+        "desc": "Der 6PE zielt auf nahezu null Emissionen und eine Lärmbelastung unter 70 dB. Es könnten Kraftstoffe mit sehr niedriger Oktanzahl ohne Anti-Klopf-Additive verwendet werden."
       },
       "a5": {
         "label": "Kompakter Antriebsstrang",
