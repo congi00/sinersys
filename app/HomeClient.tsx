@@ -383,7 +383,7 @@ export default function Home() {
               top="0"
               color={linkColorWhite}
               fontSize={isMobile ? "0.95rem" : undefined}
-              marginTop={"mt-4"}
+              marginTop={isMobile? "mt-4" : "mt-8"}
             />
             <LinkButton
               onClick={() => scrollToProgress(SIX_PHASE_SLIDE_PROGRESS)}
@@ -392,7 +392,7 @@ export default function Home() {
               top="0"
               color={linkColorWhite}
               fontSize={isMobile ? "0.95rem" : undefined}
-              marginTop={"mt-2"}
+              marginTop={isMobile? "mt-2" : "mt-8"}
             />
           </div>
         </m.div>
