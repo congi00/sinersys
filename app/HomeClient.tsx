@@ -374,7 +374,7 @@ export default function Home() {
           {/* Due CTA: scroll fino alla slide APWEC / Motore a 6 Fasi */}
           <div
             className="mb-10 sm:mb-0 flex flex-col sm:flex-row items-center justify-center sm:gap-6"
-            style={{ pointerEvents: activeSlide === 0 ? "auto" : "none", display: "flex", flexDirection: isMobile? "column" : "row", gap: isMobile? "5px": "20px"}}
+            style={{ pointerEvents: activeSlide === 0 ? "auto" : "none", display: "flex", flexDirection: isMobile? "column" : "row", gap: isMobile? "0": "20px"}}
           >
             <LinkButton
               onClick={() => scrollToProgress(APWEC_SLIDE_PROGRESS)}
@@ -383,6 +383,7 @@ export default function Home() {
               top="0"
               color={linkColorWhite}
               fontSize={isMobile ? "0.95rem" : undefined}
+              marginTop={"mt-4"}
             />
             <LinkButton
               onClick={() => scrollToProgress(SIX_PHASE_SLIDE_PROGRESS)}
@@ -391,6 +392,7 @@ export default function Home() {
               top="0"
               color={linkColorWhite}
               fontSize={isMobile ? "0.95rem" : undefined}
+              marginTop={"mt-2"}
             />
           </div>
         </m.div>

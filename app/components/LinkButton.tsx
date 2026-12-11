@@ -20,9 +20,10 @@ interface Props {
   top: string;
   color: MotionValue;
   fontSize?: string;
+  marginTop?: string
 }
 
-export default function LinkButton({ link, text, icon, top, color, fontSize, onClick }: Props) {
+export default function LinkButton({ link, text, icon, top, color, fontSize, onClick, marginTop }: Props) {
   const ref = useRef<HTMLDivElement>(null);
 
   const mx = useMotionValue(0);
@@ -138,6 +139,6 @@ export default function LinkButton({ link, text, icon, top, color, fontSize, onC
   </m.div>)
 
   return link
-  ? <Link href={link} className="inline-flex mt-8" title={text}>{inner}</Link>
-  : <button type="button" onClick={onClick} className="inline-flex mt-8 cursor-pointer" title={text}>{inner}</button>;
+  ? <Link href={link} className={`inline-flex ${marginTop ? marginTop : "mt-8"}`} title={text}>{inner}</Link>
+  : <button type="button" onClick={onClick} className={`inline-flex ${marginTop ? marginTop : "mt-8"} cursor-pointer`} title={text}>{inner}</button>;
 }
