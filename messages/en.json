@@ -27,10 +27,12 @@
   "homepage": {
     "keywords": "electric motor, APWEC, renewable energy, Sinersys, 6-phase engine, renewable energy generator, continuous energy, innovative electric motor, Italian energy patent, energy generator, green generator, green energy",
     "slide0": {
-      "metatitle": "The new generation of renewable energy",
-      "title": "The new generation of \nrenewable energy born from \nan innovator's dream",
-      "subtitle": "For years we pursued an impossible idea:\na continuous renewable energy generator, without internal combustion, without emissions.\n We succeeded.",
-      "link": "Discover APWEC"
+      "metatitle": "Research department for renewable energy and next-generation engines",
+      "suptitle": "RESEARCH DEPARTMENT · MOTOR UNION ITALIA",
+      "title": "The research department\nmade of dreamers and innovators",
+      "subtitle": "Sinersys is the research department of Motor Union Italia: engineers and dreamers who turn impossible ideas into patented technologies.\nOur experience in mechanics, thermodynamics and fluid dynamics gave rise to APWEC®, the continuous renewable energy generator, and the 6-Phase Engine, the isochoric combustion powertrain.",
+      "apwecLink": "Discover APWEC",
+      "sixPhaseLink": "Discover the 6-Phase Engine"
     },
     "slide1": {
       "suptitle": "APWEC TECHNOLOGY",
@@ -38,24 +40,11 @@
       "subtitle": "APWEC® is a patented Italian technology that generates renewable energy by harnessing atmospheric pressure and controlled internal airflow.\nZero emissions. Operates approximately 8,660 hours per year, independent of direct solar radiation and natural wind conditions.",
       "link": "APWEC Renewable Energy"
     },
-    "sixPhase": {
-      "_comment_researchProducts": "Showcase section for products born from Sinersys research.",
-      "_seo_note": "Target keywords EN: 6-phase engine, Italian energy research, patented technology, renewable generator, thermodynamic innovation",
-      "researchProducts": {
-        "sectionLabel": "Research Laboratory",
-        "sectionTitle": "Research and Development",
-        "sectionSubtitle": "We continue to invest in advanced research on internal combustion engines to optimise every phase of the thermodynamic cycle, improve energy efficiency and reduce fuel waste.",
-        "product1": {
-          "id": "6-phase-engine",
-          "status": "coming-soon",
-          "statusLabel": "In Development · Patented",
-          "suptitle": "Exclusive Motor Union Technology",
-          "title": "6-Phase Engine",
-          "subtitle": "A new crankshaft system inside the engine that makes the isochoric function possible and overcomes the structural limitations of the connecting rod–crank pair, configuring an unprecedented thermodynamic cycle with six distinct high-efficiency phases.",
-          "detail": "",
-          "year": "2024 →"
-        }
-      }
+    "sixPhaseSlide": {
+      "suptitle": "6-PHASE ENGINE TECHNOLOGY",
+      "title": "The constant-volume combustion engine that redefines the powertrain",
+      "subtitle": "The 6-Phase Engine is the patented Italian technology that replaces the classic connecting-rod and crank system with a predetermined-profile eccentric: no dead centres and isochoric combustion at T.D.C.\nMore power, lower consumption, lower emissions, with a thermodynamic efficiency 15–20% higher than a state-of-the-art engine.",
+      "link": "6PE isochoric combustion engine"
     },
     "slide2": {
       "suptitle": "ABOUT US",

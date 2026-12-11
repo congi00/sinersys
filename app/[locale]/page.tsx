@@ -60,7 +60,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     '@context': 'https://schema.org',
     '@type': 'VideoObject',
     name: 'APWEC — Atmospheric Pressure Wind Energy Collector Presentation',
-    description: t('slide0.subtitle'),
+    description: t('slide1.subtitle'),
     thumbnailUrl: ['https://www.sinersys.it/full-logo-sinersys_blu.png'],
     uploadDate: '2026-07-06T00:00:00+01:00', // data reale di pubblicazione del girato
     duration: 'PT0M15S', // durata reale del file, formato ISO 8601
@@ -73,7 +73,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     '@context': 'https://schema.org',
     '@type': 'VideoObject',
     name: 'APWEC — Atmospheric Pressure Wind Energy Collector Presentation',
-    description: t('slide0.subtitle'),
+    description: t('slide1.subtitle'),
     thumbnailUrl: ['https://www.sinersys.it/full-logo-sinersys_blu.png'],
     uploadDate: '2026-07-06T00:00:00+01:00', // data reale di pubblicazione del girato
     duration: 'PT0M15S', // durata reale del file, formato ISO 8601
@@ -155,7 +155,7 @@ export default async function Page({ params }: Props) {
     '@context': 'https://schema.org',
     '@type': 'VideoObject',
     name: 'APWEC — Atmospheric Pressure Wind Energy Collector Presentation',
-    description: t('slide0.subtitle'),
+    description: t('slide1.subtitle'),
     thumbnailUrl: ['https://www.sinersys.it/full-logo-sinersys_blu.png'],
     uploadDate: '2026-07-06T00:00:00+01:00', // data reale di pubblicazione del girato
     duration: 'PT0M15S', // durata reale del file, formato ISO 8601
@@ -168,7 +168,7 @@ export default async function Page({ params }: Props) {
     '@context': 'https://schema.org',
     '@type': 'VideoObject',
     name: 'APWEC — Atmospheric Pressure Wind Energy Collector Presentation',
-    description: t('slide0.subtitle'),
+    description: t('slide1.subtitle'),
     thumbnailUrl: ['https://www.sinersys.it/full-logo-sinersys_blu.png'],
     uploadDate: '2026-07-06T00:00:00+01:00', // data reale di pubblicazione del girato
     duration: 'PT0M15S', // durata reale del file, formato ISO 8601

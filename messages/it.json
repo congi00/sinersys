@@ -27,10 +27,12 @@
   "homepage": {
     "keywords": "motore elettrico, APWEC, energia rinnovabile, Sinersys, motore a 6 fasi, generatore energia rinnovabile, energia continua, motore elettrico innovativo, brevetto italiano energia, generatore energia, generatore verde, energia verde",
     "slide0": {
-      "metatitle": "La nuova generazione di energia rinnovabile",
-      "title": "La nuova generazione di \nenergia rinnovabile nata da \nun sogno di innovatori",
-      "subtitle": "Abbiamo inseguito per anni un'idea impossibile:\nun generatore di energia rinnovabile continua, senza combustione interna, senza emissioni.\n Ci siamo riusciti.",
-      "link": "Scopri APWEC"
+      "metatitle": "Dipartimento di ricerca per l'energia rinnovabile e i motori del futuro",
+      "suptitle": "DIPARTIMENTO DI RICERCA · MOTOR UNION ITALIA",
+      "title": "Il dipartimento di ricerca\nfatto di sognatori e innovatori",
+      "subtitle": "Sinersys è il dipartimento di ricerca di Motor Union Italia: ingegneri e sognatori che trasformano idee impossibili in tecnologie brevettate.\nDalla nostra esperienza in meccanica, termodinamica e fluidodinamica nascono APWEC®, il generatore di energia rinnovabile continua, e il Motore a 6 Fasi, il propulsore a combustione isocora.",
+      "apwecLink": "Scopri APWEC",
+      "sixPhaseLink": "Scopri Motore a 6 Fasi"
     },
     "slide1": {
       "suptitle": "TECNOLOGIA APWEC",
@@ -38,24 +40,11 @@
       "subtitle": "APWEC è la tecnologia italiana brevettata che genera energia sfruttando la pressione atmosferica e i flussi d’aria interni controllati.\nZero emissioni. Funziona 8660 ore ca. l’anno, indipendentemente dall’irraggiamento solare diretto e dal vento naturale.",
       "link": "Energia rinnovabile APWEC"
     },
-    "sixPhase": {
-      "_comment_researchProducts": "Sezione vetrina dei prodotti nati dalla ricerca Sinersys.",
-      "_seo_note": "Keyword target IT: motore a 6 fasi, ricerca energetica italiana, tecnologia brevettata, generatore rinnovabile, innovazione termodinamica",
-      "researchProducts": {
-        "sectionLabel": "Laboratorio di Ricerca",
-        "sectionTitle": "Ricerca e sviluppo",
-        "sectionSubtitle": "Continuamo a investire nella ricerca avanzata sui motori a combustione interna per ottimizzare ogni fase del ciclo termodinamico, migliorare l'efficienza energetica e ridurre gli sprechi di combustibile.",
-        "product1": {
-          "id": "motore-6-fasi",
-          "status": "coming-soon",
-          "statusLabel": "In Sviluppo · Brevettato",
-          "suptitle": "Tecnologia Esclusiva Motor Union",
-          "title": "Motore a 6 Fasi",
-          "subtitle": "Un nuovo sistema di manovellismo all'interno del motore che rende possibile la funzione isocora e supera i limiti strutturali del binomio biella-manovella e configura un ciclo termodinamico inedito, con sei fasi distinte ad alta efficienza.",
-          "detail": "",
-          "year": "2024 →"
-        }
-      }
+    "sixPhaseSlide": {
+      "suptitle": "TECNOLOGIA MOTORE A 6 FASI",
+      "title": "Il motore a combustione a volume costante che ridefinisce il propulsore",
+      "subtitle": "Il Motore a 6 Fasi è la tecnologia italiana brevettata che sostituisce il classico sistema biella-manovella con un eccentrico a profilo predeterminato: niente punti morti e combustione isocora al P.M.S.\nPiù potenza, meno consumi, meno emissioni, con un'efficienza termodinamica superiore del 15-20% rispetto a un motore allo stato dell'arte.",
+      "link": "Motore a combustione isocora 6PE"
     },
     "slide2": {
       "suptitle": "CHI SIAMO",

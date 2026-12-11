@@ -27,10 +27,12 @@
   "homepage": {
     "keywords": "6-Phasen-Motor, APWEC, erneuerbare Energie, Sinersys, grüne Energie, grüner Generator, Energieunabhängigkeit, patentierte italienische Technologie, erneuerbarer Energiegenerator, saubere Energie, kontinuierliche erneuerbare Energie",
     "slide0": {
-      "metatitle": "Die neue Generation erneuerbarer Energie",
-      "title": "Die neue Generation \nerneuerbarer Energie, geboren \naus dem Traum von Innovatoren",
-      "subtitle": "Jahrelang verfolgten wir eine unmögliche Idee:\nein kontinuierlicher erneuerbarer Energiegenerator, ohne Verbrennung, ohne Emissionen.\n Wir haben es geschafft.",
-      "link": "APWEC entdecken"
+      "metatitle": "Forschungsabteilung für erneuerbare Energie und die Motoren der Zukunft",
+      "suptitle": "FORSCHUNGSABTEILUNG · MOTOR UNION ITALIA",
+      "title": "Die Forschungsabteilung\naus Träumern und Innovatoren",
+      "subtitle": "Sinersys ist die Forschungsabteilung von Motor Union Italia: Ingenieure und Träumer, die unmögliche Ideen in patentierte Technologien verwandeln.\nAus unserer Erfahrung in Mechanik, Thermodynamik und Strömungslehre sind APWEC®, der Generator für kontinuierliche erneuerbare Energie, und der 6-Phasen-Motor, der Antrieb mit isochorer Verbrennung, hervorgegangen.",
+      "apwecLink": "APWEC entdecken",
+      "sixPhaseLink": "6-Phasen-Motor entdecken"
     },
     "slide1": {
       "suptitle": "APWEC-TECHNOLOGIE",
@@ -38,24 +40,11 @@
       "subtitle": "APWEC® ist eine patentierte italienische Technologie zur Erzeugung erneuerbarer Energie, die atmosphärischen Druck und kontrollierte interne Luftströmungen nutzt.\nNull Emissionen. Betrieb ca. 8.660 Stunden pro Jahr, unabhängig von direkter Sonneneinstrahlung und natürlichem Wind.",
       "link": "Erneuerbare Energie APWEC"
     },
-    "sixPhase": {
-      "_comment_researchProducts": "Schaufenster-Sektion für Produkte aus der Sinersys-Forschung.",
-      "_seo_note": "Ziel-Keywords DE: 6-Phasen-Motor, italienische Energieforschung, patentierte Technologie, erneuerbarer Generator, thermodynamische Innovation",
-      "researchProducts": {
-        "sectionLabel": "Forschungslabor",
-        "sectionTitle": "Forschung und Entwicklung",
-        "sectionSubtitle": "Wir investieren weiterhin in die fortgeschrittene Erforschung von Verbrennungsmotoren, um jede Phase des thermodynamischen Zyklus zu optimieren, die Energieeffizienz zu verbessern und Kraftstoffverluste zu reduzieren.",
-        "product1": {
-          "id": "6-phasen-motor",
-          "status": "coming-soon",
-          "statusLabel": "In Entwicklung · Patentiert",
-          "suptitle": "Exklusive Motor-Union-Technologie",
-          "title": "6-Phasen-Motor",
-          "subtitle": "Ein neues Kurbelwellensystem im Motor, das die isochore Funktion ermöglicht und die strukturellen Grenzen des Pleuelstangen-Kurbelzapfen-Paars überwindet, wodurch ein beispielloser thermodynamischer Zyklus mit sechs hocheffizienten Phasen konfiguriert wird.",
-          "detail": "",
-          "year": "2024 →"
-        }
-      }
+    "sixPhaseSlide": {
+      "suptitle": "6-PHASEN-MOTOR-TECHNOLOGIE",
+      "title": "Der Verbrennungsmotor mit konstantem Volumen, der den Antrieb neu definiert",
+      "subtitle": "Der 6-Phasen-Motor ist die patentierte italienische Technologie, die das klassische Pleuel-Kurbel-System durch einen Exzenter mit vorbestimmtem Profil ersetzt: keine Totpunkte und isochore Verbrennung im O.T.\nMehr Leistung, geringerer Verbrauch, weniger Emissionen, mit einer thermodynamischen Effizienz, die 15–20 % über der eines Motors nach dem Stand der Technik liegt.",
+      "link": "6PE-Motor mit isochorer Verbrennung"
     },
     "slide2": {
       "suptitle": "ÜBER UNS",

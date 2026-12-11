@@ -26,7 +26,6 @@ import WhiteSection from "./components/WhiteSection";
 import LinkButton from "./components/LinkButton";
 import { ArrowUpRight } from "@deemlol/next-icons";
 import HeroVideo from "./components/HeroVideo";
-import SixPhaseEngine from "./components/SixPhaseEngine";
 import ScrollNavigator from "./components/ScrollNavigator";
 import { useMotionValueEvent } from "framer-motion";
 import dynamic from "next/dynamic";
@@ -164,6 +163,28 @@ export default function Home() {
   });
   const vh = vhPx || 1;
 
+  // ── Slide attiva (per abilitare i click solo sulla slide realmente visibile)
+  // Le slide sono tutte `fixed` e sovrapposte: senza questo, i link invisibili
+  // di una slide intercetterebbero i click di quella visibile.
+  const [activeSlide, setActiveSlide] = useState(0);
+  useMotionValueEvent(smooth, "change", (p) => {
+    const next = p < 0.6 ? 0 : p >= 0.8 && p <= 1.6 ? 1 : p >= 1.9 && p <= 2.6 ? 2 : -1;
+    setActiveSlide((prev) => (prev === next ? prev : next));
+  });
+
+  // Scroll animato fino a una posizione di progress. Il fattore replica la
+  // conversione scroll → progress usata sopra (9 con Lenis, 9.5 su touch).
+  const scrollToProgress = (target: number) => {
+    const limit = document.documentElement.scrollHeight - window.innerHeight;
+    if (limit <= 0) return;
+    const factor = isTouch ? 9.5 : 9;
+    const y = Math.max(0, Math.min(limit, (target / factor) * limit));
+    if (lenis) lenis.scrollTo(y, { duration: 1.6 });
+    else window.scrollTo({ top: y, behavior: "smooth" });
+  };
+  const APWEC_SLIDE_PROGRESS = 1.15;
+  const SIX_PHASE_SLIDE_PROGRESS = 2.2;
+
   // ── Slide 0 ───────────────────────────────────────────────────────────────
   const slide0Y = useTransform(smooth, [0, 0.6, 0.7], [0, 0, -880]);
   const slide0Opacity = useTransform(smooth, [0, 0.7, 1.0], [1, 1, 0]);
@@ -175,6 +196,10 @@ export default function Home() {
     [0.6, 0.7, 2.1, 2.5],
     [0, 1, 1, 0]
   );
+
+  // ── Slide Motore a 6 Fasi (stessa struttura della slide 1) ───────────────
+  const sixSlideY = useTransform(smooth, [1.7, 1.8, 2.6, 2.8], [80, 0, 0, -880]);
+  const sixSlideOpacity = useTransform(smooth, [1.7, 1.8, 2.6, 2.8], [0, 1, 1, 0]);
 
   // ── Model ─────────────────────────────────────────────────────────────────
   const modelPhaseAOpacity = useTransform(
@@ -316,36 +341,56 @@ export default function Home() {
           }}
           className="flex flex-col items-center justify-center px-8 sm:px-4 text-center"
         >
+          {/* <p
+            className={clsx(
+              SUPTITLE_CLASS,
+              "[text-shadow:0_0px_0px_rgba(0,0,0,0.2)] mb-3 px-3 sm:px-0 text-[#a0b8e8]"
+            )}
+          >
+            {homeTexts("slide0.suptitle")}
+          </p> */}
           <h1
             style={{
               lineHeight: "1.0",
             }}
             className={clsx(
               HERO_TITLE_CLASS,
-              "text-[#f4f7fa] sm:whitespace-pre-line sm:mt-0 mt-8"
+              "text-[#f4f7fa] sm:whitespace-pre-line sm:mt-0 mt-3"
             )}
             aria-hidden={false}
           >
             {homeTexts("slide0.title")}
           </h1>
           <h2
-            style={{ lineHeight: isMobile ? "1.1" : "1.1" }}
+            style={{ lineHeight: "1.2" }}
             className={clsx(
               HERO_SUBTITLE_CLASS,
-              "px-3 sm:px-0 mt-3 sm:mt-5 sm:mb-5 text-[#c8d8f8] sm:max-w-2xl")}
+              "px-3 sm:px-0 mt-3 sm:mt-5 sm:mb-3 text-[#c8d8f8] sm:max-w-4xl")}
             aria-hidden={false}
           >
-            {homeTexts("slide0.subtitle")}
+            {formatRegistered(homeTexts("slide0.subtitle"), "text-[1rem]")}
           </h2>
 
-          {/* LinkButton — scopri di più / link ad APWEC */}
-          <div className="mb-10 sm:mb-0" style={{ pointerEvents: "auto" }}>
+          {/* Due CTA: scroll fino alla slide APWEC / Motore a 6 Fasi */}
+          <div
+            className="mb-10 sm:mb-0 flex flex-col sm:flex-row items-center justify-center sm:gap-6"
+            style={{ pointerEvents: activeSlide === 0 ? "auto" : "none", display: "flex", flexDirection: isMobile? "column" : "row", gap: "20px"}}
+          >
             <LinkButton
-              link={`/${locale}/apwec-energia-rinnovabile`}
-              text={homeTexts("slide0.link")}
+              onClick={() => scrollToProgress(APWEC_SLIDE_PROGRESS)}
+              text={homeTexts("slide0.apwecLink")}
               icon={<ArrowUpRight size={20} />}
               top="0"
               color={linkColorWhite}
+              fontSize={isMobile ? "0.95rem" : undefined}
+            />
+            <LinkButton
+              onClick={() => scrollToProgress(SIX_PHASE_SLIDE_PROGRESS)}
+              text={homeTexts("slide0.sixPhaseLink")}
+              icon={<ArrowUpRight size={20} />}
+              top="0"
+              color={linkColorWhite}
+              fontSize={isMobile ? "0.95rem" : undefined}
             />
           </div>
         </m.div>
@@ -415,7 +460,7 @@ export default function Home() {
             </p>
 
             {/* LinkButton — scopri di più */}
-            <div className={"px-3 sm:px-0"} style={{ pointerEvents: "auto" }}>
+            <div className={"px-3 sm:px-0"} style={{ pointerEvents: activeSlide === 1 ? "auto" : "none" }}>
               <LinkButton
                 link={`/${locale}/apwec-energia-rinnovabile`}
                 text={homeTexts("slide1.link")}
@@ -427,33 +472,66 @@ export default function Home() {
           </div>
         </m.div>
 
-        {/* ── MOTORE 6 FASI ──────────────────────────────────────────────────── */}
-        <SixPhaseEngine
-          progress={smooth}
-          isMobile={isMobile}
-          sectionLabel={homeTexts("sixPhase.researchProducts.sectionLabel")}
-          sectionTitle={homeTexts("sixPhase.researchProducts.sectionTitle")}
-          sectionSubtitle={homeTexts(
-            "sixPhase.researchProducts.sectionSubtitle"
-          )}
-          products={[
-            {
-              id: homeTexts("sixPhase.researchProducts.product1.id"),
-              status: "coming-soon",
-              statusLabel: homeTexts("sixPhase.researchProducts.product1.id"),
-              suptitle: homeTexts(
-                "sixPhase.researchProducts.product1.suptitle"
-              ),
-              title: homeTexts("sixPhase.researchProducts.product1.title"),
-              subtitle: homeTexts(
-                "sixPhase.researchProducts.product1.subtitle"
-              ),
-              detail: homeTexts("sixPhase.researchProducts.product1.detail"),
-              year: homeTexts("sixPhase.researchProducts.product1.year"),
-              link: "/six-phase-motor",
-            },
-          ]}
-        />
+        {/* ── SLIDE MOTORE A 6 FASI (stessa struttura della slide 1) ──────── */}
+        <m.div
+          style={{
+            position: "fixed",
+            inset: 0,
+            zIndex: 11,
+            y: sixSlideY,
+            opacity: sixSlideOpacity,
+            pointerEvents: "none",
+          }}
+          className="flex flex-col items-center justify-center px-8 sm:px-16 text-center"
+        >
+          <div
+            style={{
+              maxWidth: isMobile || isXL ? "100%" : "65%",
+              marginBottom: isIOS ? "10lvh" : "10dvh",
+            }}
+          >
+            <p
+              className={clsx(
+                SUPTITLE_CLASS,
+                "[text-shadow:0_0px_0px_rgba(0,0,0,0.2)] mb-3 px-3 sm:px-0 mt-3 sm:mt-5 text-[#a0b8e8]"
+              )}
+              aria-hidden={false}
+            >
+              {homeTexts("sixPhaseSlide.suptitle")}
+            </p>
+            <h2
+              style={{ lineHeight: "1.0" }}
+              className={clsx(
+                HERO_TITLE_CLASS,
+                "sm:whitespace-pre-line px-3 sm:px-2 mt-3  text-[#f4f7fa]"
+              )}
+              aria-hidden={false}
+            >
+              {homeTexts("sixPhaseSlide.title")}
+            </h2>
+            <p
+              style={{ lineHeight: "1.2" }}
+              className={clsx(
+                HERO_SUBTITLE_CLASS,
+                "px-6 sm:px-6 mt-6 sm:mt-5 sm:mb-5 text-[#c8d8f8] sm:max-w-4xl 2xl:max-w-full"
+              )}
+              aria-hidden={false}
+            >
+              {homeTexts("sixPhaseSlide.subtitle")}
+            </p>
+
+            {/* LinkButton — scopri di più */}
+            <div className={"px-3 sm:px-0"} style={{ pointerEvents: activeSlide === 2 ? "auto" : "none" }}>
+              <LinkButton
+                link={`/${locale}/six-phase-motor`}
+                text={homeTexts("sixPhaseSlide.link")}
+                icon={<ArrowUpRight size={20} />}
+                top="0"
+                color={linkColorWhite}
+              />
+            </div>
+          </div>
+        </m.div>
 
         {/* ── HomePageAbout ──────────────────────────────────────────────── */}
         <m.div

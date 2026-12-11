@@ -27,10 +27,12 @@
   "homepage": {
     "keywords": "moteur électrique, APWEC, énergie renouvelable, Sinersys, moteur à 6 phases, générateur d'énergie renouvelable, énergie continue, moteur électrique innovant, brevet italien énergie, générateur d'énergie, générateur vert, énergie verte",
     "slide0": {
-      "metatitle": "La nouvelle génération d'énergie renouvelable",
-      "title": "La nouvelle génération d'énergie \nrenouvelable née d'un \nrêve d'innovateurs",
-      "subtitle": "Pendant des années, nous avons poursuivi une idée impossible :\nun générateur d'énergie renouvelable continue, sans combustion interne, sans émissions.\n Nous y sommes parvenus.",
-      "link": "Découvrir APWEC"
+      "metatitle": "Département de recherche sur l'énergie renouvelable et les moteurs du futur",
+      "suptitle": "DÉPARTEMENT DE RECHERCHE · MOTOR UNION ITALIA",
+      "title": "Sinersys : le département de recherche\nfait de rêveurs et d'innovateurs",
+      "subtitle": "Sinersys est le département de recherche de Motor Union Italia : des ingénieurs et des rêveurs qui transforment des idées impossibles en technologies brevetées.\nNotre expérience en mécanique, thermodynamique et dynamique des fluides a donné naissance à APWEC®, le générateur d'énergie renouvelable continue, et au Moteur à 6 Phases, le groupe motopropulseur à combustion isochore.",
+      "apwecLink": "Découvrir APWEC",
+      "sixPhaseLink": "Découvrir le Moteur à 6 Phases"
     },
     "slide1": {
       "suptitle": "TECHNOLOGIE APWEC",
@@ -38,24 +40,11 @@
       "subtitle": "APWEC® est une technologie italienne brevetée qui génère de l’énergie renouvelable en exploitant la pression atmosphérique et des flux d’air internes contrôlés.\nZéro émission. Fonctionne environ 8 660 heures par an, indépendamment du rayonnement solaire direct et du vent naturel.",
       "link": "Énergie renouvelable APWEC"
     },
-    "sixPhase": {
-      "_comment_researchProducts": "Section vitrine des produits nés de la recherche Sinersys.",
-      "_seo_note": "Mots-clés cibles FR : moteur à 6 phases, recherche énergétique italienne, technologie brevetée, générateur renouvelable, innovation thermodynamique",
-      "researchProducts": {
-        "sectionLabel": "Laboratoire de Recherche",
-        "sectionTitle": "Recherche et développement",
-        "sectionSubtitle": "Nous continuons à investir dans la recherche avancée sur les moteurs à combustion interne pour optimiser chaque phase du cycle thermodynamique, améliorer l'efficacité énergétique et réduire les pertes de carburant.",
-        "product1": {
-          "id": "moteur-6-phases",
-          "status": "coming-soon",
-          "statusLabel": "En développement · Breveté",
-          "suptitle": "Technologie Exclusive Motor Union",
-          "title": "Moteur à 6 Phases",
-          "subtitle": "Un nouveau système de vilebrequin à l'intérieur du moteur qui rend possible la fonction isochore et surmonte les limites structurelles du binôme bielle-manivelle, configurant un cycle thermodynamique inédit avec six phases distinctes à haute efficacité.",
-          "detail": "",
-          "year": "2024 →"
-        }
-      }
+    "sixPhaseSlide": {
+      "suptitle": "TECHNOLOGIE MOTEUR À 6 PHASES",
+      "title": "Le moteur à combustion à volume constant qui redéfinit le groupe motopropulseur",
+      "subtitle": "Le Moteur à 6 Phases est la technologie italienne brevetée qui remplace le classique système bielle-manivelle par un excentrique à profil prédéterminé : plus de points morts et une combustion isochore au P.M.H.\nPlus de puissance, moins de consommation, moins d'émissions, avec une efficacité thermodynamique supérieure de 15 à 20 % à celle d'un moteur à l'état de l'art.",
+      "link": "Moteur à combustion isochore 6PE"
     },
     "slide2": {
       "suptitle": "QUI SOMMES-NOUS",

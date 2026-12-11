@@ -1,16 +1,14 @@
 "use client";
 
 import { AlignCenter, ChevronDown } from "@deemlol/next-icons";
-import {
-  setMenuVisibility,
-  setNavigationState,
-  setOpenContact,
-} from "../features/counterSlice";
+import { setMenuVisibility, setOpenContact } from "../features/counterSlice";
 import { useAppDispatch, useAppSelector } from "../hooks";
 import clsx from "clsx";
 import { useTranslations } from "next-intl";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { routing } from "../i18n/routing";
 import LanguageSwitcher from "./LanguageSwitcher";
 import { m, MotionValue } from "framer-motion";
 import { useRef } from "react";
@@ -25,7 +23,7 @@ interface Props {
 
 export default function MenuButton({ menuTheme, hiddenMenu }: Props) {
   const menuVisibility  = useAppSelector((state) => state.siteState.menuVisible);
-  const navigationState = useAppSelector((state) => state.siteState.navigationState);
+  const pathname        = usePathname();
   const dispatch        = useAppDispatch();
   const menuVoices      = useTranslations("menu");
   const [hidden, setHidden] = useState(() => (hiddenMenu ? hiddenMenu.get() < 0.5 : false));
@@ -42,12 +40,28 @@ export default function MenuButton({ menuTheme, hiddenMenu }: Props) {
   ];
   const menuRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    const saved = localStorage.getItem("navState");
-    if (saved !== null) {
-      dispatch(setNavigationState(Number(saved)));
+  // La voce attiva dipende SOLO dalla pagina in cui ci si trova realmente
+  // (pathname), non da uno stato salvato: così non resta mai evidenziata
+  // una pagina diversa da quella corrente. -1 = nessuna voce (es. privacy,
+  // cookie, 404). "Contatti" apre un drawer, non è una pagina: mai attiva.
+  const activeIndex = useMemo(() => {
+    const segments = (pathname ?? "").split("/").filter(Boolean);
+    if (segments.length && (routing.locales as readonly string[]).includes(segments[0])) {
+      segments.shift();
     }
-  }, [dispatch]);
+    switch (segments[0]) {
+      case undefined:
+        return 0;
+      case "apwec-energia-rinnovabile":
+        return 1;
+      case "six-phase-motor":
+        return 2;
+      case "about-us":
+        return 3;
+      default:
+        return -1;
+    }
+  }, [pathname]);
 
   useEffect(() => {
     if (!menuTheme) return;
@@ -167,8 +181,9 @@ export default function MenuButton({ menuTheme, hiddenMenu }: Props) {
                     menuVisibility
                       ? "opacity-100 translate-y-0"
                       : "opacity-0 translate-y-6",
-                    index === navigationState ? "font-extrabold" : "font-light"
+                    index === activeIndex ? "font-extrabold" : "font-light"
                   )}
+                  aria-current={index === activeIndex ? "page" : undefined}
                   style={{
                     transitionDelay: menuVisibility
                       ? `${reverseIndex * 120}ms`
@@ -176,9 +191,6 @@ export default function MenuButton({ menuTheme, hiddenMenu }: Props) {
                     color: isDark ? "#F4F7FA" : "#1c398e"
                   }}
                   onClick={() => {
-                    dispatch(setNavigationState(index));
-                    localStorage.setItem("navState", String(index));
-
                     dispatch(setMenuVisibility(!menuVisibility));
                     if (item === "contacts") dispatch(setOpenContact(true));
                   }}
