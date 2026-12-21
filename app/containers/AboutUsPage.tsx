@@ -496,6 +496,10 @@ const HERO_SLIDES: HeroSlide[] = [
   },
   { src: "/small_img_1.png", alt: "", caption: "" },
   { src: "/record.png", alt: "Bieffe", caption: "Bieffe" },
+  { src: "/IMG_2466.jpg", alt: "", caption: "" },
+  { src: "/IMG_2473.jpg", alt: "", caption: "" },
+  { src: "/IMG_2481.jpg", alt: "", caption: "" },
+  { src: "/IMG_2483.jpg", alt: "", caption: "" },
   // { src: "/aboutusgallery/img_3.jpg", alt: "Archivio Motor Union", caption: "Passo... e chiudo" },
 ];
 
